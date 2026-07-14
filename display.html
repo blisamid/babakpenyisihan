@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Leaderboard Seleksi Semifinal</title>
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body class="display-page">
+  <div class="display-background" aria-hidden="true">
+    <span class="orb orb-one"></span>
+    <span class="orb orb-two"></span>
+    <span class="grid-overlay"></span>
+  </div>
+
+  <header class="display-header">
+    <div>
+      <p class="eyebrow">HASIL SELEKSI</p>
+      <h1>Menuju Babak Semifinal</h1>
+      <p class="room-caption">
+        Room: <strong id="roomLabel">utama</strong>
+        <span class="separator">•</span>
+        Kuota lolos: <strong id="quotaLabel">8</strong>
+      </p>
+    </div>
+
+    <div id="displayStatus" class="display-status" data-status="connecting">
+      <span class="live-dot"></span>
+      <span id="displayStatusText">CONNECTING</span>
+    </div>
+  </header>
+
+  <main class="leaderboard-shell">
+    <div class="leaderboard-head">
+      <span>PERINGKAT</span>
+      <span>NOMOR DADA</span>
+      <span>SKOR AKUMULASI</span>
+      <span>STATUS</span>
+    </div>
+
+    <div id="displayEmpty" class="display-empty">
+      <div class="empty-trophy">🏆</div>
+      <h2>Menunggu data peserta</h2>
+      <p>Data akan tampil setelah operator memasukkan nomor dada dan skor.</p>
+    </div>
+
+    <div id="leaderboard" class="leaderboard" aria-live="polite"></div>
+  </main>
+
+  <footer class="display-footer">
+    <span>Nilai tertinggi berada di posisi paling atas</span>
+    <span id="lastUpdated">Belum ada pembaruan</span>
+  </footer>
+
+  <div id="confettiLayer" class="confetti-layer" aria-hidden="true"></div>
+
+  <script type="module" src="./display.js"></script>
+</body>
+</html>

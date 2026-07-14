@@ -1,0 +1,23 @@
+{
+  "rules": {
+    "semifinalRooms": {
+      "$roomId": {
+        ".read": true,
+        ".write": true,
+        "quota": {
+          ".validate": "newData.isNumber() && newData.val() >= 1"
+        },
+        "participants": {
+          "$bib": {
+            "bib": {
+              ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 16"
+            },
+            "score": {
+              ".validate": "newData.isNumber()"
+            }
+          }
+        }
+      }
+    }
+  }
+}

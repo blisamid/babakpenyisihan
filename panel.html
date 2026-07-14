@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Panel Seleksi Semifinal</title>
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body class="panel-page">
+  <header class="topbar">
+    <div>
+      <p class="eyebrow">PANEL OPERATOR</p>
+      <h1>Seleksi Semifinal</h1>
+      <p class="muted topbar-subtitle">Masukkan nomor dada dan skor akumulasi peserta.</p>
+    </div>
+
+    <div id="connectionPill" class="connection-pill" data-status="connecting">
+      <span class="connection-dot"></span>
+      <span id="connectionText">Menghubungkan…</span>
+    </div>
+  </header>
+
+  <main class="panel-layout">
+    <section class="card setup-card">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">PERTANDINGAN</p>
+          <h2>Pengaturan Display</h2>
+        </div>
+      </div>
+
+      <div class="settings-grid">
+        <label class="field">
+          <span>Kode room</span>
+          <input id="roomInput" type="text" maxlength="40" value="utama" placeholder="contoh: penyisihan-a" />
+        </label>
+
+        <label class="field">
+          <span>Jumlah peserta lolos</span>
+          <input id="quotaInput" type="number" min="1" max="100" value="8" />
+        </label>
+
+        <button id="openRoomBtn" class="btn btn-secondary">Buka Room</button>
+        <button id="saveQuotaBtn" class="btn btn-primary">Simpan Kuota</button>
+      </div>
+
+      <p class="helper">
+        Room aktif: <strong id="activeRoomLabel">utama</strong>
+      </p>
+    </section>
+
+    <section class="card add-card">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">INPUT NILAI</p>
+          <h2>Tambah atau Perbarui Peserta</h2>
+        </div>
+      </div>
+
+      <form id="participantForm" class="entry-form">
+        <label class="field">
+          <span>Nomor dada</span>
+          <input id="bibInput" type="text" maxlength="16" autocomplete="off" placeholder="contoh: 07" required />
+        </label>
+
+        <label class="field">
+          <span>Skor akumulasi</span>
+          <input id="scoreInput" type="number" step="1" placeholder="contoh: 125" required />
+        </label>
+
+        <button type="submit" class="btn btn-success">
+          Simpan &amp; Update Display
+        </button>
+      </form>
+
+      <p class="helper">Jika nomor dada sudah ada, skor lama akan diganti dengan skor terbaru.</p>
+    </section>
+
+    <section class="card table-card">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">DATA PESERTA</p>
+          <h2>Daftar Skor Akumulasi</h2>
+        </div>
+        <strong id="participantCount" class="count-badge">0 peserta</strong>
+      </div>
+
+      <div id="emptyState" class="empty-state">
+        Belum ada peserta.
+      </div>
+
+      <div class="table-wrap">
+        <table id="participantTable" class="participant-table" hidden>
+          <thead>
+            <tr>
+              <th>Peringkat</th>
+              <th>Nomor dada</th>
+              <th>Skor</th>
+              <th>Status</th>
+              <th>Aksi</th>
+            </tr>
+          </thead>
+          <tbody id="participantBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card danger-card">
+      <div>
+        <p class="eyebrow">KONTROL DATA</p>
+        <h2>Reset Semua Peserta</h2>
+        <p class="muted">Menghapus seluruh nomor dada dan skor pada room aktif.</p>
+      </div>
+      <button id="resetBtn" class="btn btn-danger">Hapus Semua Data</button>
+    </section>
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script type="module" src="./panel.js"></script>
+</body>
+</html>
